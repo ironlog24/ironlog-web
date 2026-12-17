@@ -10,6 +10,17 @@ import './index.css'
 
 captureInvite()
 
+// Neue Version installiert (Service Worker übernimmt) → einmal neu laden, damit Code und Dateien zusammenpassen.
+// Nur bei einem Update, nicht beim allerersten Besuch. Ein laufendes Training liegt im localStorage und bleibt erhalten.
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  let reloaded = false
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return
+    reloaded = true
+    window.location.reload()
+  })
+}
+
 const Router = import.meta.env.MODE === 'artifact' ? MemoryRouter : BrowserRouter
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
