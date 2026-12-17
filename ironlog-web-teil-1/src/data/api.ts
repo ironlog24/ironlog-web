@@ -223,9 +223,16 @@ function createSupabaseApi(sb: SupabaseClient): Api {
   return {
     mode: 'supabase',
     async getUser() {
-      const { data } = await sb.auth.getSession()
-      const u = data.session?.user
-      return u ? { id: u.id, email: u.email ?? '' } : null
+      // getSession erneuert einen abgelaufenen Token übers Netz und wiederholt das bei Netzfehlern lange.
+      // Damit der Start nie hängen bleibt: nach kurzer Wartezeit mit der lokal gespeicherten Sitzung weitermachen
+      // (Daten kommen dann aus dem Cache, onAuthChange meldet die erneuerte Sitzung später nach).
+      const viaSession = sb.auth.getSession().then(({ data }) => {
+        const u = data.session?.user
+        return u ? { id: u.id, email: u.email ?? '' } : null
+      })
+      const fallback = new Promise<SessionUser | null | undefined>((resolve) => setTimeout(() => resolve(undefined), 4000))
+      const r = await Promise.race([viaSession, fallback])
+      return r === undefined ? storedUser() : r
     },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange((_e, s) => cb(s?.user ? { id: s.user.id, email: s.user.email ?? '' } : null))
@@ -358,6 +365,18 @@ export const passwordRecovery = (() => {
 })()
 
 export const supabase: SupabaseClient | null = url && key ? createClient(url, key) : null
+
+/** Nutzer aus der von Supabase lokal gespeicherten Sitzung (ohne Netz), z. B. wenn die Token-Erneuerung hängt */
+function storedUser(): SessionUser | null {
+  try {
+    const ref = new URL(url!).hostname.split('.')[0]
+    const raw = JSON.parse(localStorage.getItem(`sb-${ref}-auth-token`) || 'null')
+    const u = raw?.user ?? raw?.currentSession?.user
+    return u?.id ? { id: u.id, email: u.email ?? '' } : null
+  } catch {
+    return null
+  }
+}
 supabase?.auth.onAuthStateChange((e) => {
   if (e === 'PASSWORD_RECOVERY') passwordRecovery.set(true)
 })

@@ -94,6 +94,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [pendingCount, setPendingCount] = useState(0)
   const uidRef = useRef<string | null>(null)
   uidRef.current = user?.id ?? null
+  const cacheShownFor = useRef<string | null>(null)
 
   /** Wartende Trainings hochladen; gibt die noch offenen zurück */
   const flush = useCallback(async () => {
@@ -116,6 +117,22 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     setLoading(true)
+    // Sofort die letzten gespeicherten Daten zeigen, statt leer zu warten (langsames Netz, Token-Erneuerung)
+    const cid = uidRef.current
+    if (cid && api.mode === 'supabase' && cacheShownFor.current !== cid) {
+      cacheShownFor.current = cid
+      const c = readCache(cid)
+      if (c) {
+        if (c.profile) setProfile(c.profile)
+        if (c.exercises) setExercises([...c.exercises.map((e) => (e.is_custom ? e : { ...e, image_url: exerciseImage(e.id, e.image_url) }))].sort((a, b) => a.name.localeCompare(b.name, 'de')))
+        if (c.workouts) {
+          const pend = readPending(cid)
+          setWorkouts([...c.workouts.filter((x) => !pend.some((q) => q.id === x.id)), ...pend])
+          setPendingCount(pend.length)
+        }
+        if (c.templates) setTemplates(c.templates.map(withPlanCover))
+      }
+    }
     try {
       // einzeln abfangen: ein fehlerhafter Request darf die App nicht leer/schwarz lassen
       const [p, ex, w, t] = await Promise.allSettled([api.getProfile(), api.listExercises(), api.listWorkouts(), api.listTemplates()])

@@ -15,6 +15,24 @@
   <body>
     <div id="splash"><div class="splash-logo">IRON<span>LOG</span></div><div class="splash-bar"></div></div>
     <div id="root"></div>
+    <script>
+      // Notbremse: hängt der Ladebildschirm, Knopf zum Neuladen anbieten (leert auch alten App-Cache/Service Worker)
+      setTimeout(function () {
+        var s = document.getElementById('splash')
+        if (!s || s.classList.contains('hide')) return
+        var b = document.createElement('button')
+        b.textContent = 'Lädt zu lange? Neu laden'
+        b.style.cssText = 'margin-top:8px;padding:12px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer'
+        b.onclick = function () {
+          b.disabled = true
+          var jobs = []
+          if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister() })) }))
+          if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n) })) }))
+          Promise.all(jobs).catch(function () {}).then(function () { location.reload() })
+        }
+        s.appendChild(b)
+      }, 12000)
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
