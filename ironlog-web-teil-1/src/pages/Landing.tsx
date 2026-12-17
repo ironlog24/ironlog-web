@@ -28,7 +28,7 @@ export default function Landing() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,#0A0A0A_0%,rgba(10,10,10,.75)_35%,rgba(10,10,10,.1)_70%,rgba(10,10,10,.6)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(70%_50%_at_70%_20%,rgba(198,255,0,.10),transparent_70%)]" />
 
-        <div className="pt-safe absolute inset-x-0 top-0 z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 md:px-10">
+        <div className="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 pt-[calc(env(safe-area-inset-top)+1.25rem)] md:px-10">
           <Logo className="text-[34px]" />
           <Button asChild variant="glass" size="sm">
             <Link to="/login?mode=login">Einloggen</Link>
@@ -39,9 +39,9 @@ export default function Landing() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="chip mb-5 !border-lime/30 !bg-lime/10 !text-lime">
             <Flame size={13} /> Dein Gym-Tracker
           </motion.div>
-          <h1 className="h-display text-[19vw] leading-[0.86] sm:text-[110px] md:text-[150px]">
+          <h1 className="h-display text-[clamp(52px,15vw,110px)] leading-[0.86] sm:text-[110px] md:text-[150px]">
             {['JEDE', 'WIEDERHOLUNG', 'ZÄHLT.'].map((w, i) => (
-              <span key={w} className="block overflow-hidden">
+              <span key={w} className="-mt-[0.14em] block overflow-hidden pt-[0.14em]">
                 <motion.span custom={i} variants={word} initial="hidden" animate="show" className={`block ${i === 2 ? 'text-lime drop-shadow-[0_0_40px_rgba(198,255,0,.45)]' : ''}`}>
                   {w}
                 </motion.span>

@@ -54,7 +54,7 @@ export default function ExerciseDetail() {
           <Img src={ex.image_url} alt={ex.name} priority shade="none" className="h-full w-full" />
         </motion.div>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,#0A0A0A_0%,rgba(10,10,10,.6)_40%,transparent_75%,rgba(10,10,10,.5)_100%)]" />
-        <Link to="/uebungen" onClick={(e) => { if (loc.key !== 'default') { e.preventDefault(); nav(-1) } }} className="glass pt-safe absolute left-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-2xl" aria-label="Zurück">
+        <Link to="/uebungen" onClick={(e) => { if (loc.key !== 'default') { e.preventDefault(); nav(-1) } }} className="glass absolute left-4 top-[calc(env(safe-area-inset-top)+1rem)] z-10 grid h-11 w-11 place-items-center rounded-2xl" aria-label="Zurück">
           <ArrowLeft size={18} />
         </Link>
         <motion.div style={{ y: titleY, opacity }} className="absolute inset-x-0 bottom-0">

@@ -71,7 +71,7 @@ export default function Auth() {
       <div className="relative h-[34vh] md:sticky md:top-0 md:h-dvh">
         <Img src={HERO.login} alt="" priority shade="none" className="absolute inset-0" imgClassName="animate-kenburns" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40 md:bg-gradient-to-r md:from-transparent md:via-ink/20 md:to-ink" />
-        <div className="pt-safe absolute left-0 top-0 flex w-full items-center justify-between p-5">
+        <div className="absolute left-0 top-0 flex w-full items-center justify-between p-5 pt-[calc(env(safe-area-inset-top)+1.25rem)]">
           <Link to="/" className="grid h-11 w-11 place-items-center rounded-2xl glass" aria-label="Zurück">
             <ArrowLeft size={18} />
           </Link>

@@ -134,6 +134,11 @@ export default function Dashboard() {
             <div className="num text-3xl">
               {nf(stats.weekly.reduce((a, b) => a + b.t, 0), 1)} <span className="text-base text-white/40">t gesamt</span>
             </div>
+            {stats.weekly.every((w) => !w.t) ? (
+              <div className="mt-2 grid h-[140px] place-items-center rounded-xl border border-dashed border-white/10 px-6 text-center text-sm text-white/45">
+                Nach deinem ersten Training siehst du hier, wie viel Gewicht du pro Woche bewegst.
+              </div>
+            ) : (
             <div className="-mx-2 mt-2 h-[140px]">
               <Safe><AutoSize>{({ width, height }) => (
                 <AreaChart width={width} height={height} data={stats.weekly} margin={{ top: 10, right: 8, left: 8, bottom: 0 }}>
@@ -149,6 +154,7 @@ export default function Dashboard() {
                 </AreaChart>
               )}</AutoSize></Safe>
             </div>
+            )}
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="relative overflow-hidden rounded-2xl border border-white/[0.06] p-6">
             <Img src={HERO.recap} alt="" shade="full" className="absolute inset-0" />

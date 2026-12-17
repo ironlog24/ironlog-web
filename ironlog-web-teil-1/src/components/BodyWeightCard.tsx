@@ -121,7 +121,7 @@ export function BodyWeightCard() {
 
       <form onSubmit={add} className="mt-4 grid grid-cols-[1fr_1fr_auto] gap-2">
         <Input type="date" value={day} max={dayString()} onChange={(e) => setDay(e.target.value)} aria-label="Datum" />
-        <Input inputMode="decimal" placeholder="kg, z. B. 82,5" value={kg} onChange={(e) => setKg(e.target.value)} aria-label="Gewicht in kg" />
+        <Input inputMode="decimal" placeholder="z. B. 82,5 kg" value={kg} onChange={(e) => setKg(e.target.value)} aria-label="Gewicht in kg" />
         <Button type="submit" size="icon" disabled={busy} aria-label="Gewicht speichern">
           {busy ? <Loader2 className="animate-spin" size={18} /> : <Plus size={18} />}
         </Button>
