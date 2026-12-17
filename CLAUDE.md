@@ -14,7 +14,7 @@ Sprache mit dem Nutzer: **Deutsch**, einfache Schritt-für-Schritt-Anleitungen (
 - Backend: **Supabase** (Projekt `jjxwcmemkwchbdwszifo`, Region Frankfurt). Auth E-Mail/Passwort, alle Tabellen mit RLS `user_id = auth.uid()`.
   - Env: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key, darf öffentlich sein).
   - Ohne Env-Variablen läuft die App im **Demo-Modus** (localStorage, Login ohne Prüfung).
-  - Migrationen: `ironlog-web-teil-1/supabase/migrations/0001…0007`. Der Nutzer führt neue SQL-Dateien selbst im Supabase SQL Editor aus → immer idempotent schreiben (`if not exists`, `drop policy if exists`) und am Ende `notify pgrst, 'reload schema';`. Neue Tabellen brauchen explizite `grant`s für `authenticated`.
+  - Migrationen: `ironlog-web-teil-1/supabase/migrations/0001…0008`. Der Nutzer führt neue SQL-Dateien selbst im Supabase SQL Editor aus → immer idempotent schreiben (`if not exists`, `drop policy if exists`) und am Ende `notify pgrst, 'reload schema';`. Neue Tabellen brauchen explizite `grant`s für `authenticated`.
 - Build-Modi: `npm run build` (normal, PWA). `vite build --mode artifact` erzeugt eine Single-File-HTML (MemoryRouter, ohne Service Worker).
 
 ## Deployment (wichtig)
@@ -27,7 +27,7 @@ Sprache mit dem Nutzer: **Deutsch**, einfache Schritt-für-Schritt-Anleitungen (
 - Vor jedem Push: `cd ironlog-web-teil-1 && npm ci && npm run build` muss fehlerfrei laufen.
 
 ## Bereits gebaut
-- Screens: Landing, Login/Registrierung (+ Passwort vergessen), Dashboard, Live-Training, Recap, Übungsbibliothek (52 Übungen, eigene Fotos in `src/assets/exercises`), Übungsdetail, Verlauf, Fortschritt, Pläne (Push/Pull/Legs-Cover, Muskelgruppen-Filter), Ernährung.
+- Screens: Landing, Login/Registrierung (+ Passwort vergessen), Dashboard, Live-Training, Recap, Übungsbibliothek (53 Übungen, u. a. T-Bar-Rudern frei + Maschine, eigene Fotos in `src/assets/exercises`), Übungsdetail, Verlauf, Fortschritt, Pläne (Push/Pull/Legs-Cover, Muskelgruppen-Filter), Ernährung.
 - **Kalorientracker**: ~145.000 deutsche Produkte (Open Food Facts, ODbL) als `src/assets/foods.dat`, ~130 Grundnahrungsmittel, Online-Suche, Barcode-Scanner (Kamera, nur https), Ziele-Rechner.
 - **Einstellungen**: Profil, Pausenzeit, Passwort ändern, Datenexport (JSON/CSV), Konto löschen (RPC `delete_my_account`).
 - **Impressum/Datenschutz** (`src/lib/legal.ts`, Betreiber eingetragen, E-Mail ironlog24.app@gmail.com).

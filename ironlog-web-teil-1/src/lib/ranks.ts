@@ -57,6 +57,7 @@ const STD: Record<string, { ratio?: number; reps?: number; lower?: boolean }> = 
   kreuzheben: { ratio: 2.75, lower: true },
   langhantelrudern: { ratio: 1.5 },
   't-bar-rudern': { ratio: 1.6 },
+  't-bar-rudern-maschine': { ratio: 1.5 },
   latziehen: { ratio: 1.3 },
   'latziehen-eng': { ratio: 1.3 },
   kabelrudern: { ratio: 1.4 },
