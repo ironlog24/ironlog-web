@@ -17,7 +17,7 @@ export function Page({ children, className }: { children: ReactNode; className?:
       initial={{ opacity: 0.4, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className={cn('relative min-h-dvh pb-32 md:pb-12', className)}
+      className={cn('relative min-h-dvh pb-[calc(8rem+env(safe-area-inset-bottom))] md:pb-12', className)}
     >
       {children}
     </motion.main>

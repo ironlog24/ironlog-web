@@ -259,7 +259,7 @@ export function RankCard() {
         ))}
       </ul>
 
-      <div className="flex gap-2 overflow-x-auto border-t border-white/[0.06] px-4 py-3">
+      <div className="no-scrollbar flex gap-3 overflow-x-auto border-t border-white/[0.06] px-4 py-3 sm:justify-between [mask-image:linear-gradient(to_right,#000_85%,transparent)] sm:[mask-image:none]">
         {TIERS.map((t) => (
           <div key={t.key} className={cn('flex shrink-0 flex-col items-center gap-0.5', t.key === r.overall.key ? 'opacity-100' : 'opacity-50')}>
             <RankBadge tier={t} size={30} />

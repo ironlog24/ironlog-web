@@ -99,7 +99,7 @@ export default function Nutrition() {
   return (
     <Page>
       <header className="relative overflow-hidden border-b border-white/[0.06] bg-[radial-gradient(80%_120%_at_90%_0%,rgba(198,255,0,.13),transparent_60%)] md:rounded-b-[40px]">
-        <Container className="pt-safe pb-6 pt-10">
+        <Container className="pb-6 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
           <div className="label !text-lime">Ernährung</div>
           <div className="mt-1 flex items-center justify-between gap-3">
             <h1 className="h-display text-[52px] md:text-[76px]">{dayLabel(day)}</h1>

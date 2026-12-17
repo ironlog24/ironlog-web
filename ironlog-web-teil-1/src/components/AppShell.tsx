@@ -135,14 +135,14 @@ function LoadErrorBanner() {
   if (!loadError) return null
   if (loadError === 'offline')
     return (
-      <div className="pt-safe sticky top-0 z-40 border-b border-white/10 bg-ink/95 px-4 py-2.5 text-xs text-white/70 backdrop-blur">
+      <div className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 px-4 py-2.5 pt-[calc(env(safe-area-inset-top)+0.625rem)] text-xs text-white/70 backdrop-blur">
         <b className="text-lime">Offline</b> · Du siehst deine zuletzt geladenen Daten. Neue Trainings werden gespeichert und hochgeladen, sobald du wieder Netz hast.
         <button onClick={() => reload()} disabled={loading} className="ml-2 font-bold text-white underline-offset-2 hover:underline">{loading ? 'Lädt …' : 'Erneut versuchen'}</button>
       </div>
     )
   const perm = /permission denied|42501/i.test(loadError)
   return (
-    <div className="pt-safe sticky top-0 z-40 border-b border-blaze/30 bg-ink/95 px-4 py-3 text-sm backdrop-blur">
+    <div className="sticky top-0 z-40 border-b border-blaze/30 bg-ink/95 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] text-sm backdrop-blur">
       <p className="font-semibold text-blaze">Daten konnten nicht geladen werden</p>
       <p className="mt-0.5 text-white/60">
         {perm ? 'Der Datenbank fehlen Zugriffsrechte. Bitte die Reparatur-SQL in Supabase ausführen.' : loadError}
