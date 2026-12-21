@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dumbbell } from 'lucide-react'
-import { tiny } from '@/lib/images'
+import { localImage } from '@/lib/images'
 import { BAKED_IMAGES } from '@/lib/exerciseImages'
 import { cn } from '@/lib/utils'
 
@@ -18,15 +18,15 @@ interface Props {
 }
 
 /**
- * Bild mit Lazy Loading, Blur-Placeholder (winzige Unsplash-Variante),
+ * Bild mit Lazy Loading,
  * Duotone-Stil und stimmungsvollem Fallback, falls das Bild nicht lädt.
  */
-export function Img({ src, alt, className, imgClassName, duotone: duotoneProp = true, shade = 'bottom', priority, label }: Props) {
+export function Img({ src: rawSrc, alt, className, imgClassName, duotone: duotoneProp = true, shade = 'bottom', priority, label }: Props) {
+  const src = localImage(rawSrc)
   const duotone = duotoneProp && !(src && BAKED_IMAGES.has(src))
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(!src)
   const ref = useRef<HTMLImageElement>(null)
-  const ph = src ? tiny(src) : null
 
   useEffect(() => {
     setFailed(!src)
@@ -42,18 +42,6 @@ export function Img({ src, alt, className, imgClassName, duotone: duotoneProp = 
         <Fallback label={label ?? alt} />
       ) : (
         <>
-          {ph && (
-            <img
-              src={ph}
-              alt=""
-              aria-hidden
-              className={cn(
-                'absolute inset-0 h-full w-full scale-110 object-cover blur-xl transition-opacity duration-700',
-                duotone && 'grayscale',
-                loaded ? 'opacity-0' : 'opacity-100',
-              )}
-            />
-          )}
           <img
             ref={ref}
             src={src!}

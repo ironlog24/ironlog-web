@@ -243,7 +243,7 @@ function createSupabaseApi(sb: SupabaseClient): Api {
       if (error) throw error
     },
     async signUp(email, password, name) {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: siteUrl() } })
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name, health_consent_at: new Date().toISOString() }, emailRedirectTo: siteUrl() } })
       if (error) throw error
       return { needsConfirm: !data.session }
     },

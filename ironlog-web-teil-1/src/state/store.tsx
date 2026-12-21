@@ -38,7 +38,7 @@ function withPlanCover(t: Template): Template {
   // Mitgelieferte Cover haben einen Hash im Dateinamen, der sich pro Version ändert → immer auf die aktuelle Datei zeigen
   const bundled = t.cover_url?.match(/\/assets\/(push|pull|legs)-[\w-]+\.jpg$/)
   if (bundled) return { ...t, cover_url: PLAN_COVERS[bundled[1] as 'push'] }
-  const stock = !t.cover_url || t.cover_url.includes('images.unsplash.com')
+  const stock = !t.cover_url || t.cover_url.includes('images.unsplash.com') || t.cover_url.startsWith('/stock/')
   const key = ({ 'push day': 'push', 'pull day': 'pull', 'leg day': 'legs' } as const)[t.name.trim().toLowerCase() as 'push day']
   return stock && key ? { ...t, cover_url: PLAN_COVERS[key] } : t
 }

@@ -31,6 +31,10 @@ Sprache mit dem Nutzer: **Deutsch**, einfache Schritt-für-Schritt-Anleitungen (
 - **Kalorientracker**: ~145.000 deutsche Produkte (Open Food Facts, ODbL) als `src/assets/foods.dat`, ~130 Grundnahrungsmittel, Online-Suche, Barcode-Scanner (Kamera, nur https), Ziele-Rechner.
 - **Einstellungen**: Profil, Pausenzeit, Passwort ändern, Datenexport (JSON/CSV), Konto löschen (RPC `delete_my_account`).
 - **Impressum/Datenschutz** (`src/lib/legal.ts`, Betreiber eingetragen, E-Mail ironlog24.app@gmail.com).
+  - Datenschutzerklärung in `src/pages/Legal.tsx`: allgemeine Teile aus dem kostenlosen Generator von Dr. Schwenke (datenschutz-generator.de, Nutzung als Privatperson < 5.000 €/Jahr) – der Hinweis „Erstellt mit kostenlosem Datenschutz-Generator.de“ muss drinbleiben. IRONLOG-Abschnitte (Konto, Gesundheitsdaten, Buddys/Avatar, Dienstleister Cloudflare/Supabase/Open Food Facts, localStorage, Kamera, Export) sind eigene Ergänzungen → bei neuen Funktionen dort nachtragen.
+  - Registrierung: Pflicht-Checkbox für die ausdrückliche Einwilligung in Gesundheitsdaten (Art. 9 DSGVO); Zeitpunkt landet in den Supabase-User-Metadaten (`health_consent_at`).
+  - Keine Cookies, kein Tracking, keine externen Anfragen außer Supabase und Open Food Facts. Schriften lokal (fontsource).
+- **Stimmungsbilder** liegen lokal in `public/stock/<key>.webp` (ursprünglich Unsplash, IDs in `src/lib/images.ts`). Es wird nichts von Unsplash nachgeladen; alte Unsplash-URLs in gespeicherten Plänen biegt `localImage()` (in `Img`) auf die lokale Datei um.
 - **Körpergewicht** mit Diagramm (Fortschritt).
 - **Offline-Modus**: Trainings werden ohne Netz gespeichert und später hochgeladen; Cache der letzten Daten.
 - **Gewichtsvorschlag** (doppelte Progression) im Training.
@@ -46,6 +50,7 @@ Sprache mit dem Nutzer: **Deutsch**, einfache Schritt-für-Schritt-Anleitungen (
 - Buddys Version 2: Anstupsen per Push, Monats-Recap im „Wrapped“-Stil, animierte Karten, WhatsApp-Linkvorschau.
 - **„Gym Wars“**: eigenes Gym gegen andere Gyms der Stadt (Punkte, Ranglisten) – Wachstumsidee Nr. 1.
 - Avatar als teilbare Story-Karte.
-- Eigene Domain, E-Mail-Versand über Brevo (Supabase SMTP), Impressums-Adresse statt Wohnadresse vor öffentlichem Launch.
+- **Eigene Domain ironlog24.de** (bei netcup, im Paket Webhosting 1000): Nameserver auf Cloudflare umstellen, dann Custom domain in Cloudflare Pages, Supabase Site URL/Redirect URLs anpassen, `SITE_URL` in `src/data/api.ts` umstellen – in Arbeit.
+- E-Mail-Versand über Brevo (Supabase SMTP), Impressums-Adresse statt Wohnadresse vor öffentlichem Launch.
 - Apple-Watch-Erkennung: Recorder-App sammelt Bewegungsdaten (30–50 Sätze pro Übung), danach eigenes Klassifikationsmodell (Core ML). Build über GitHub Actions + TestFlight; Apple Developer Account steht noch aus.
 - Später: Abo (Stripe/App Store), Login mit Google/Apple.

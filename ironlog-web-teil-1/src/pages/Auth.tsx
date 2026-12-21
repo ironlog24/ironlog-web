@@ -27,6 +27,7 @@ export default function Auth() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
+  const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ type: 'err' | 'ok'; text: string } | null>(null)
 
@@ -124,6 +125,19 @@ export default function Auth() {
                   Passwort vergessen?
                 </button>
               </div>
+            )}
+            {mode === 'signup' && (
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/[0.06] bg-ink-800 p-4 text-xs leading-relaxed text-white/60">
+                <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#C6FF00]" />
+                <span>
+                  Ich willige ausdrücklich ein, dass IRONLOG meine freiwilligen Gesundheitsangaben (z. B. Körpergewicht, Ernährung) speichert und verarbeitet, um mir die App-Funktionen bereitzustellen. Widerruf
+                  jederzeit möglich. Mehr in der{' '}
+                  <Link to="/datenschutz" className="text-lime underline-offset-4 hover:underline">
+                    Datenschutzerklärung
+                  </Link>
+                  .
+                </span>
+              </label>
             )}
             {msg && <p className={`rounded-2xl px-4 py-3 text-sm ${msg.type === 'err' ? 'bg-blaze/10 text-blaze' : 'bg-lime/10 text-lime'}`}>{msg.text}</p>}
             <Button type="submit" size="lg" className="mt-2 w-full" disabled={busy}>

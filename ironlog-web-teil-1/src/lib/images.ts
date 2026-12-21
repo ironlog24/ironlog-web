@@ -1,8 +1,9 @@
 import type { MuscleGroup } from '@/data/types'
 
 /**
- * Zentrale Bildquelle. Alle Fotos stammen von Unsplash (Unsplash License).
- * IDs wurden gesichtet – hier lassen sich Motive bequem austauschen.
+ * Zentrale Bildquelle. Alle Fotos stammen von Unsplash (Unsplash License) und liegen
+ * lokal unter public/stock/<key>.webp – es wird nichts von Unsplash nachgeladen.
+ * Neues Motiv: ID hier eintragen und die Datei (1400 px, WebP) nach public/stock legen.
  */
 export const U = {
   dumbbellRack: '1534438327276-14e5300c3a48',
@@ -49,17 +50,22 @@ export const U = {
 
 export type PhotoKey = keyof typeof U
 
-export function unsplash(idOrUrl: string, w = 1200, q = 70) {
-  if (idOrUrl.startsWith('http') || idOrUrl.startsWith('data:') || idOrUrl.startsWith('blob:')) return idOrUrl
-  return `https://images.unsplash.com/photo-${idOrUrl}?auto=format&fit=crop&w=${w}&q=${q}`
+const KEY_BY_ID = new Map(Object.entries(U).map(([k, id]) => [id as string, k as PhotoKey]))
+
+/** Frühere Unsplash-Adresse (steht evtl. noch in gespeicherten Plänen) */
+const legacyUrl = (key: PhotoKey, w: number) => `https://images.unsplash.com/photo-${U[key]}?auto=format&fit=crop&w=${w}&q=70`
+
+export function photo(key: PhotoKey, _w?: number) {
+  return `/stock/${key}.webp`
 }
-export function photo(key: PhotoKey, w = 1200) {
-  return unsplash(U[key], w)
-}
-/** Winzige Version für den Blur-Placeholder */
-export function tiny(src: string) {
-  if (!src.includes('images.unsplash.com')) return null
-  return src.replace(/w=\d+/, 'w=32').replace(/q=\d+/, 'q=20')
+
+/** Alte Unsplash-Adressen auf die lokale Datei umbiegen; alles andere bleibt unverändert */
+export function localImage(src: string): string
+export function localImage(src: string | null | undefined): string | null | undefined
+export function localImage(src: string | null | undefined) {
+  const id = src?.match(/images\.unsplash\.com\/photo-([\w-]+)/)?.[1]
+  const key = id && KEY_BY_ID.get(id)
+  return key ? photo(key) : src
 }
 
 export const HERO = {
@@ -98,9 +104,9 @@ export const PLAN_COVERS = { push: pushCover, pull: pullCover, legs: legsCover }
 
 /** Frühere Standard-Cover → neue, passende Cover (für bereits gespeicherte Pläne) */
 export const LEGACY_COVER_MAP: Record<string, string> = {
-  [photo('pressMan', 1000)]: pushCover,
-  [photo('pullupBW', 1000)]: pullCover,
-  [photo('feetBarbell', 1000)]: legsCover,
+  [legacyUrl('pressMan', 1000)]: pushCover,
+  [legacyUrl('pullupBW', 1000)]: pullCover,
+  [legacyUrl('feetBarbell', 1000)]: legsCover,
 }
 
 export const TEMPLATE_COVERS: string[] = [
